@@ -1,0 +1,8 @@
+Кросс-платформенный клиент для offline работы с форумами [RSDN](http://www.rsdn.ru/projects/janus/article/article.xml), аналогичный проекту [RSDN@Home](http://www.rsdn.ru/projects/janus/article/article.xml) команды RSDN под Windows.
+
+* [[скриншоты]]
+* [[скачать]]
+* [[разработчикам]]
+* [[faq]]
+
+Старая версия wiki доступна по адресу: http://trac.opensvn.ru/avalon/wiki
