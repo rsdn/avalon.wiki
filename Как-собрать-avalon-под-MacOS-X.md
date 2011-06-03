@@ -95,8 +95,8 @@ LIBS          = $(SUBLIBS) -F/Library/Frameworks -L/Library/Frameworks -framewor
 После обновления Qt он "потерял" плагин к MySQL. Для ручной сборки этого плагина нужно:
 
  * Заголовочные файлы MySQL (`sudo port install mysql-devel`);
- * Исходники Qt (http://get.qtsoftware.com/qt/source/qt-mac-opensource-src-4.5.1.tar.gz);
- * Возможно исходники MySQL для сборки libmysqlclient.so (http://dev.mysql.com/downloads/ в самом низу страницы);
+ * [Исходники Qt](http://get.qtsoftware.com/qt/source/qt-mac-opensource-src-4.5.1.tar.gz);
+ * Возможно [исходники MySQL для сборки libmysqlclient.so](http://dev.mysql.com/downloads/) (в самом низу страницы);
  * [Инструкция по ручной сборке плагина](http://doc.trolltech.com/4.3/sql-driver.html#how-to-build-the-qmysql-plugin-on-unix-and-mac-os-x).
 
 Переходим в папку src/plugins/sqldrivers/mysql в папку с исходниками Qt:
