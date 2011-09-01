@@ -106,8 +106,9 @@ UNIQUE([id_message], [id_user])
 [user_rating] INT      - рейтинг пользователя
 [rate]        INT      - оценка
 [rate_date]   DATETIME - дата
+[rate_type]   TINYINT  - тип оценки (0 - смайл, 1 - +/-, 2 - балл)
 
-UNIQUE([id_message], [id_user])
+UNIQUE([id_message], [id_user], [rate_type])
 ```
 
 **[rating2send]** - рейтинг к отправке
