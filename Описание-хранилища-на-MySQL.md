@@ -100,13 +100,13 @@ UNIQUE([id_message], [id_user])
 **[rating]** - список рейтингов
 
 ```
-[id_message]  INT      - id сообщения
-[id_topic]    INT      - id топика
-[id_user]     INT      - id пользователя
-[user_rating] INT      - рейтинг пользователя
-[rate]        INT      - оценка
-[rate_date]   DATETIME - дата
-[rate_type]   TINYINT  - тип оценки (0 - смайл, 1 - +/-, 2 - балл)
+[id_message]  INT        - id сообщения
+[id_topic]    INT        - id топика
+[id_user]     INT        - id пользователя
+[user_rating] INT        - рейтинг пользователя
+[rate]        INT        - оценка
+[rate_date]   DATETIME   - дата
+[rate_type]   TINYINT(2) - тип оценки (0 - смайл, 1 - +/-, 2 - балл)
 
 UNIQUE([id_message], [id_user], [rate_type])
 ```
