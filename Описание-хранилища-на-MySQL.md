@@ -106,7 +106,7 @@ UNIQUE([id_message], [id_user])
 [user_rating] INT        - рейтинг пользователя
 [rate]        INT        - оценка
 [rate_date]   DATETIME   - дата
-[rate_type]   TINYINT(2) - тип оценки (0 - смайл, 1 - +/-, 2 - балл)
+[rate_type]   TINYINT(1) - тип оценки (0 - смайл, 1 - +/-, 2 - балл)
 
 UNIQUE([id_message], [id_user], [rate_type])
 ```
