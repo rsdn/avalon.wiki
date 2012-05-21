@@ -5,7 +5,7 @@
 После [установки Qt](Инструкция по сборке Qt), [настройки MySQL](Инструкция по настройке MySQL) и установки/настройки [Highlight.js](Инструкция по настройке Highlight.js) необходимо [скачать](Скачать) требуемую версию исходного кода или загрузить ее из репозитория. Например:
 
 ```
-$ svn checkout svn://opensvn.ru/avalon/trunk
+$ git clone git://github.com/rsdn/avalon.git
 ```
 
 Все скрипты, необходимые для установки находятся в директории [dev](https://github.com/rsdn/avalon/tree/master/dev) проекта.
