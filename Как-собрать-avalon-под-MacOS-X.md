@@ -21,7 +21,7 @@ sudo port install subversion
 
 Путь легкий А выглядит так:
 
-* Качаем авалон (`svn checkout svn://opensvn.ru/avalon/trunk`);
+* Качаем авалон (`git clone git://github.com/rsdn/avalon.git`);
 * выполняем qmake;
 * выполняем qmake -project;
 * запускаем avalon.xcodeproj в XCode;
