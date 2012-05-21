@@ -75,6 +75,6 @@ $ sqlite3 avalon.db < avalon.sqlite.sql
 
 ### Сборка
 
-Для сборки проекта служит скрипт [build.sh](https://github.com/rsdn/avalon/blob/master/dev/build.sh). После чего, можно собрать проект запуском скрипта.
+Для сборки проекта служит скрипт [build.sh](https://github.com/rsdn/avalon/blob/master/dev/build.sh).
 
 P.S. На данный момент инструкция по сборке выглядит ужасной и бесчеловечной, но над этим предполагается работать ;)
