@@ -1,8 +1,8 @@
 Если у вас пакетный дистрибутив и Qt имеется в репозитории, то лучше установить пакеты из репозитория:
 
-* libqt4-devel - Development files for the Qt GUI toolkit;
-* qt4-database-plugin-mysql-lib - Database plugin for mysql Qt support;
-* qt4-database-plugin-sqlite-lib - Database plugin for sqlite Qt support;
+* libqt4-dev - Qt 4 development files;
+* libqt4-sql-mysql - Qt 4 MySQL database driver;
+* libqt4-sql-sqlite - Qt 4 SQLite database driver;
 * через зависимости должны установиться остальные требуемые пакеты - на этом установку Qt можно считать законченой.
 
 Если Qt версии >= 4.8 нет в наличии, то необходимо [загрузить с сайта разработчика](http://qt-project.org/downloads) архив с исходным кодом. После распаковки архива имеет смысл внимательно прочитать файл `INSTALL`. Для получения параметров конфигурации сборки, необходимо выполнить команду:
