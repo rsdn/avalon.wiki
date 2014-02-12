@@ -8,11 +8,11 @@
 $ git clone git://github.com/rsdn/avalon.git
 ```
 
-Все скрипты, необходимые для установки находятся в директории [dev](https://github.com/rsdn/avalon/tree/master/dev) проекта.
+Все скрипты, необходимые для установки находятся в директории [build](https://github.com/rsdn/avalon/tree/master/build) проекта.
 
 ### Создание хранилища MySQL
 
-Для создания хранилища на базе MySQL запустите на выполнение скрипт [avalon.mysql.sql](https://github.com/rsdn/avalon/blob/master/dev/avalon.mysql.sql):
+Для создания хранилища на базе MySQL запустите на выполнение скрипт [avalon.mysql.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.mysql.sql):
 
 ```
 $ mysql -u root -p --execute="source avalon.sql;"
@@ -20,7 +20,7 @@ $ mysql -u root -p --execute="source avalon.sql;"
 
 При этом будет создана база данных с именем `avalon` и необходимые таблицы.
 
-После этого, необходимо таким же образом последовательно установить патчи вида [avalon.mysql.xxx.sql](https://github.com/rsdn/avalon/blob/master/dev/avalon.mysql.000.sql) (где xxx - последовательный номер патча), если таковые имеются:
+После этого, необходимо таким же образом последовательно установить патчи вида [avalon.mysql.xxx.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.mysql.000.sql) (где xxx - последовательный номер патча), если таковые имеются:
 
 ```
 $ mysql -u root -p --execute="source avalon.mysql.000.sql;"
@@ -45,8 +45,6 @@ $ mysql -u root -p --execute='USE `avalon`; SELECT `key` as `patch`, `value` as 
 
 В целях сохранности данных, патчи проектируются таким образом, чтобы было невозможно установить один и тот же патч дважды. Однако, остается возможность их непоследовательного наложения. В дальнейшем планируется автоматизировать данную операцию.
 
-**Внимание**!!! До версии 1.0 предполагается, что база меняется без патчей в связи с интенсивностью разработки.
-
 После создания хранилища, если требуется, можно добавить пользователя для доступа к базе данных (см. [инструкцию по настройке MySQL](Инструкция по настройке MySQL)).
 
 Поскольку имя базы жестко указано в SQL скриптах, если планируется использовать другую базу данных, необходимо исправить все вхождения `avalon` на имя вашей базы. В дальнейшем, это так же планируется делать автоматически.
@@ -65,7 +63,7 @@ $ mysql --help
 
 ### Создание хранилища SQLite
 
-Для создания хранилища на базе SQLite запустите на выполнение скрипт [avalon.sqlite.sql](https://github.com/rsdn/avalon/blob/master/dev/avalon.sqlite.sql).
+Для создания хранилища на базе SQLite запустите на выполнение скрипт [avalon.sqlite.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.sqlite.sql).
 
 ```
 $ sqlite3 avalon.db < avalon.sqlite.sql
@@ -75,6 +73,6 @@ $ sqlite3 avalon.db < avalon.sqlite.sql
 
 ### Сборка
 
-Для сборки проекта служит скрипт [build.sh](https://github.com/rsdn/avalon/blob/master/dev/build.sh).
+Для сборки проекта служит скрипт [build.sh](https://github.com/rsdn/avalon/blob/master/build/linux/build.sh).
 
 P.S. На данный момент инструкция по сборке выглядит ужасной и бесчеловечной, но над этим предполагается работать ;)
