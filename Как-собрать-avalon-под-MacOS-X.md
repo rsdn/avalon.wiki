@@ -1,21 +1,23 @@
+**_Данное описание могло сильно устареть. Пожалуйста, если вы собрали avalon под MacOS, обновите описание на актуальное._**
+
 Итак, вы решили собрать avalon под МакОСью? Вам и тапки в руки :)
 
 Существует два способа собрать avalon - простой и сложный. Если повезет, то удастся собрать простым путем. Если нет, то - сложным (дополнительно был описан [очень простой путь](http://www.rsdn.ru/forum/janus/3460375.1.aspx)).
 
 ### что нам нужно?
 
-* [Subversion](http://subversion.tigris.org/getting.html). Если уже есть [MacPorts](http://www.macports.org/), то:
+* [git](http://gitscm.com/). Если уже есть [MacPorts](http://www.macports.org/), то:
 
 ```
-sudo port install subversion
+sudo port install git
 ```
 
 Вообще, советую иметь у себя в системе MacPorts, потому что вщь сильно полезная и, возможно, понадобится нам в сложном способе сборки Авалона.
 
-* [Qt](http://www.qtsoftware.com/downloads) — можно скачать только framework (см. следующий пункт);
+* [Qt](http://qt-project.org/downloads) — можно скачать только framework (см. следующий пункт);
 * XCode/QtCreator (по идее опционально, но есть свои тонкости):
   * [XCode](http://developer.apple.com/mac/) (нужна бесплатная регистрация для скачивания);
-  * [QtCreator](http://www.qtsoftware.com/downloads).
+  * [QtCreator](http://qt-project.org/downloads#qt-creator).
 
 ### путь легкий
 
@@ -31,7 +33,7 @@ voilá
 
 Путь легкий B выглядит так:
 
-* Качаем авалон (`svn checkout svn://opensvn.ru/avalon/trunk`);
+* Качаем авалон (`git clone git://github.com/rsdn/avalon.git`);
 * выполняем qmake;
 * запускаем avalon.pro в QtCreator;
 * запускаем сборку.
@@ -42,7 +44,7 @@ voilá
 
 Путь легкий D выглядит так:
 
-* Качаем авалон (`svn checkout svn://opensvn.ru/avalon/trunk`);
+* Качаем авалон (`git clone git://github.com/rsdn/avalon.git`);
 * выполняем 
 
 ```
@@ -55,7 +57,7 @@ cmake -G "XCode"
 
 voilá
 
-Естественно, надо будет еще настроить базу данных (с помощью sql-файлов для [MySQL](https://github.com/rsdn/avalon/blob/master/dev/avalon.mysql.sql) или [SQLite](https://github.com/rsdn/avalon/blob/master/dev/avalon.sqlite.sql), расположеных в папке [dev](https://github.com/rsdn/avalon/tree/master/dev)).
+Естественно, надо будет еще настроить базу данных (с помощью sql-файлов для [MySQL](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.mysql.sql) или [SQLite](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.sqlite.sql), расположеных в папке [src/sql](https://github.com/rsdn/avalon/tree/master/src/sql)).
 
 Зачем нжно запускать именно в IDE? Просто потому что я не смог вручную заставить qmake генерировать Makefile'ы. Несмотря на опцию -makefile он упорно продолжал генерировать проект для XCode.
 
