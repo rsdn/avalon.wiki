@@ -8,7 +8,7 @@
 $ git clone git://github.com/rsdn/avalon.git
 ```
 
-Все скрипты, необходимые для установки находятся в директории [build](https://github.com/rsdn/avalon/tree/master/build) проекта.
+Для сборки запустите скрипт `build.linux.sh` из корневой директории проекта.
 
 ### Создание хранилища MySQL
 
@@ -70,9 +70,3 @@ $ sqlite3 avalon.db < avalon.sqlite.sql
 ```
 
 После выполнения скрипта будет создан файл avalon.db, путь к которому нужно будет указать в настройках avalon.
-
-### Сборка
-
-Для сборки проекта служит скрипт [build.sh](https://github.com/rsdn/avalon/blob/master/build/linux/build.sh).
-
-P.S. На данный момент инструкция по сборке выглядит ужасной и бесчеловечной, но над этим предполагается работать ;)
