@@ -10,6 +10,18 @@ $ git clone git://github.com/rsdn/avalon.git
 
 Для сборки запустите скрипт `build.linux.sh` из корневой директории проекта.
 
+### Создание хранилища SQLite
+
+База SQLite может быть создана из интерфейса программы в меню `Сервис / Настройки / Хранилище`, тип `SQLite`, кнопка `создать базу`.
+
+Для создания хранилища на базе SQLite вручную, запустите на выполнение скрипт [avalon.sqlite.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.sqlite.sql).
+
+```
+$ sqlite3 avalon.db < avalon.sqlite.sql
+```
+
+После выполнения скрипта будет создан файл avalon.db, путь к которому нужно будет указать в настройках avalon.
+
 ### Создание хранилища MySQL
 
 Для создания хранилища на базе MySQL запустите на выполнение скрипт [avalon.mysql.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.mysql.sql):
@@ -19,31 +31,6 @@ $ mysql -u root -p --execute="source avalon.sql;"
 ```
 
 При этом будет создана база данных с именем `avalon` и необходимые таблицы.
-
-После этого, необходимо таким же образом последовательно установить патчи вида [avalon.mysql.xxx.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.mysql.000.sql) (где xxx - последовательный номер патча), если таковые имеются:
-
-```
-$ mysql -u root -p --execute="source avalon.mysql.000.sql;"
-$ mysql -u root -p --execute="source avalon.mysql.001.sql;"
-...
-$ mysql -u root -p --execute="source avalon.mysql.xxx.sql;"
-```
-
-Если хранилище уже установлено и производится обновление версии, то необходимо проверить версию хранилища:
-
-```
-$ mysql -u root -p --execute='USE `avalon`; SELECT `value` FROM `version` WHERE `key` = "version";'
-```
-
-или установленные патчи:
-
-```
-$ mysql -u root -p --execute='USE `avalon`; SELECT `key` as `patch`, `value` as `date` FROM `version` WHERE `key` <> "version" ORDER BY `key`;'
-```
-
-После чего установить все патчи с номерами выше установленного как описано ранее.
-
-В целях сохранности данных, патчи проектируются таким образом, чтобы было невозможно установить один и тот же патч дважды. Однако, остается возможность их непоследовательного наложения. В дальнейшем планируется автоматизировать данную операцию.
 
 После создания хранилища, если требуется, можно добавить пользователя для доступа к базе данных (см. [инструкцию по настройке MySQL](Инструкция по настройке MySQL)).
 
@@ -60,13 +47,3 @@ $ mysql -u root -p -h 127.0.0.1 ...
 ```
 $ mysql --help
 ```
-
-### Создание хранилища SQLite
-
-Для создания хранилища на базе SQLite запустите на выполнение скрипт [avalon.sqlite.sql](https://github.com/rsdn/avalon/blob/master/src/sql/avalon.sqlite.sql).
-
-```
-$ sqlite3 avalon.db < avalon.sqlite.sql
-```
-
-После выполнения скрипта будет создан файл avalon.db, путь к которому нужно будет указать в настройках avalon.
